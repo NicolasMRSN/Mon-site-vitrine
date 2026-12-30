@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import Audience from '../components/Audience.astro';
+import { textes, type Langue } from '../textes';
+import { config } from '../config';
+import { lien, apercu } from '../lib/url';
+interface Props { langue: Langue; titre: string; description?: string; autreUrl?: string; indexer?: boolean }
+const { langue, titre, description, autreUrl, indexer = true } = Astro.props;
+const t = textes[langue];
+const url = new URL(Astro.url.pathname, Astro.site), autre = new URL(autreUrl ?? t.accueilAutre, Astro.site);
+const [urlFr, urlEn] = langue === 'fr' ? [url, autre] : [autre, url];
+const img = new URL(lien('/partage.png'), Astro.site);
+---
+<!doctype html>
+<html lang={langue}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{titre}</title>
+<meta name="description" content={description ?? t.description} />
+{(!indexer || apercu) && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang="fr" href={urlFr} /><link rel="alternate" hreflang="en" href={urlEn} /><link rel="alternate" hreflang="x-default" href={urlFr} />
+<link rel="icon" href={lien('/favicon.svg')} type="image/svg+xml" />
+<meta name="theme-color" content="#F2F0EA" />
+<meta property="og:type" content="website" /><meta property="og:title" content={titre} /><meta property="og:description" content={description ?? t.description} /><meta property="og:url" content={url} /><meta property="og:image" content={img} /><meta name="twitter:card" content="summary_large_image" />
+<script is:inline src={lien('/avant.js')}></script>
+</head>
+<body>
+<a class="passer" href="#contenu">{t.passer}</a>
+<header class="in entete">
+<a href={t.accueil} class="marque"><Logo /></a>
+<nav class="liens" aria-label="Navigation">{t.nav.map(([id, nom]) => <a href={`${t.accueil}#${id}`}>{nom}</a>)}</nav>
+<a class="langue" href={autreUrl ?? t.accueilAutre} lang={t.autre} hreflang={t.autre} aria-label={t.nomAutre}>{t.autre.toUpperCase()}</a>
+<details class="menu"><summary>{t.menu}</summary><nav aria-label="Menu">{t.nav.map(([id, nom]) => <a href={`${t.accueil}#${id}`}>{nom}</a>)}</nav></details>
+</header>
+<main id="contenu"><slot /></main>
+<footer><div class="in pied"><div><Logo /><p>Digital · Development · Design</p></div>
+<p class="legal"><a href={t.mentions[1]}>{t.mentions[0]}</a><a href={t.confid[1]}>{t.confid[0]}</a>{config.matomoUrl && <button type="button" data-cookies>{t.cookies.gerer}</button>}</p></div></footer>
+{config.matomoUrl && <Audience langue={langue} />}
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

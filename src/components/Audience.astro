@@ -1,0 +1,11 @@
+---
+/* Mesure d'audience détaillée : Matomo n'est chargé qu'après accord. Le choix est redemandé après six mois. */
+import { textes, type Langue } from '../textes';
+import { config } from '../config';
+const c = textes[Astro.props.langue as Langue].cookies;
+---
+<aside id="cookies" class="cookies" hidden aria-labelledby="cookies-t" data-url={config.matomoUrl} data-id={config.matomoId}>
+<h2 id="cookies-t">{c.t}</h2><p>{c.p}</p>
+<div><button type="button" class="cta" data-choix="oui">{c.oui}</button><button type="button" class="cta" data-choix="non">{c.non}</button></div>
+</aside>
+<script>import '../scripts/audience.js';</script>

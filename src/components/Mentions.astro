@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { lien } from '../lib/url';
+import { config as c, legalIncomplet } from '../config';
+const en = Astro.props.langue === 'en';
+if (!en && legalIncomplet.length) console.warn(`\n⚠ Mentions légales incomplètes, à remplir dans src/config.ts avant la mise en ligne : ${legalIncomplet.join(', ')}\n`);
+const L = (f: string, e: string) => (en ? e : f);
+const lignes = [[L('Éditeur', 'Publisher'), `${c.nom}, ${c.marque}`], [L('Statut', 'Legal status'), c.statut], ['SIRET', c.siret], [L('Adresse', 'Address'), c.adresse], [L('Téléphone', 'Phone'), c.telephone], ['E-mail', c.email], [L('TVA', 'VAT'), c.tva], [L('Directeur de la publication', 'Publication director'), c.nom], [L('Médiateur de la consommation', 'Consumer mediator'), c.mediateur]];
+---
+<Base langue={en ? 'en' : 'fr'} titre={L('Mentions légales, MARSAN SIGNATURE', 'Legal notice, MARSAN SIGNATURE')} autreUrl={lien(en ? '/mentions-legales/' : '/en/legal/')} indexer={false}>
+<section><div class="in texte"><h1>{L('Mentions légales', 'Legal notice')}</h1>
+<dl>{lignes.map(([k, v]) => <div><dt>{k}</dt><dd>{v || <mark>{L('À compléter', 'To be completed')}</mark>}</dd></div>)}</dl>
+<h2>{L('Hébergeur', 'Hosting')}</h2><p>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.<br />SAS, 50 000 000 €, RCS Lille Métropole 424 761 419 00045. <a href="https://www.ovhcloud.com">ovhcloud.com</a></p>
+<h2>{L('Propriété intellectuelle', 'Intellectual property')}</h2><p>{L('Les textes, les illustrations et le code de ce site sont protégés. Leur reproduction demande une autorisation écrite. Les noms des projets présentés appartiennent à leurs propriétaires.', 'The text, illustrations and code of this website are protected. Reproducing them requires written permission. The names of the projects shown belong to their owners.')}</p>
+</div></section></Base>

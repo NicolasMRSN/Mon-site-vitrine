@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { textes, type Langue } from '../textes';
+import { config } from '../config';
+import { lien, apercu } from '../lib/url';
+import { objet, visuels } from '../lib/dessins.js';
+const langue = Astro.props.langue as Langue;
+const t = textes[langue], f = t.form;
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: config.marque, url: Astro.site, email: config.email, description: t.description, founder: { '@type': 'Person', name: config.nom } });
+---
+<Base langue={langue} titre={t.titre}>
+<script is:inline type="application/ld+json" set:html={ld} />
+<section class="hero"><div class="in">
+<h1><span class="h1a">{t.h1[0]}</span> <span class="h1b">{t.h1[1]}</span></h1>
+<div class="ob" set:html={objet(t.objet)} />
+<div class="ld"><p class="m">{t.intro}</p><a class="cta" href="#contact">{t.cta}</a></div>
+</div></section>
+
+<section id="services"><div class="in"><div class="hd"><h2>{t.servicesT}</h2><p class="m">{t.servicesP}</p></div>
+{t.services.map(([n, d]) => <div class="row"><h3>{n}</h3><p class="m">{d}</p></div>)}</div></section>
+
+<section id="realisations"><div class="in"><h2 class="hd">{t.projetsT}</h2><div class="projets">
+{t.projets.map(([v, n, g, d]) => <article><div class="shot" set:html={visuels[v as keyof typeof visuels]()} /><div><h3>{n}</h3><p class="genre">{g}</p><p class="m">{d}</p></div></article>)}
+</div></div></section>
+
+<section id="methode"><div class="in"><div class="hd"><h2>{t.methodeT}</h2><p class="m">{t.methodeP}</p></div>
+<ol class="me">{t.methode.map(([n, d], i) => <li class={i % 2 ? 'q' : 'e'}><h3>{n}</h3><p class="m">{d}</p></li>)}</ol></div></section>
+
+<section id="a-propos"><div class="in two"><div><h2>{config.nom}</h2><p class="m">{t.metier}</p></div><div class="bio">{t.bio.map((p) => <p>{p}</p>)}</div></div></section>
+
+<section id="questions"><div class="in two"><h2>{t.faqT}</h2><div>{t.faq.map(([q, r]) => <details class="faq"><summary>{q}</summary><p class="m">{r}</p></details>)}</div></div></section>
+
+<section id="contact"><div class="in two"><div class="bloc"><h2>{t.contactT}</h2><p class="m">{t.contactP}</p><p>{t.delai}</p><p><a href={`mailto:${config.email}`}>{config.email}</a></p></div>
+<form class="form" action={lien('/contact.php')} data-apercu={apercu ? f.apercu : undefined} method="post" data-ok={f.ok} data-ko={f.ko} data-vide={f.vide} data-mail={f.mail} data-envoi={f.envoi} data-adresse={config.email}>
+<label for="nom">{f.nom}</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="nom-err" /><p class="err" id="nom-err"></p>
+<label for="email">{f.email}</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-err" /><p class="err" id="email-err"></p>
+<label for="message">{f.message}</label><textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-err"></textarea><p class="err" id="message-err"></p>
+<div class="piege" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off" /></div>
+<input type="hidden" name="t" value="" /><input type="hidden" name="langue" value={langue} />
+<button class="cta">{f.envoyer}</button>
+<p class="m petit">{f.donnees} <a href={t.confid[1]}>{f.lien}</a></p>
+<p role="status" class="etat"></p>
+</form></div></section>
+</Base>
