@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import { textes, type Langue } from '../textes';
 import { config } from '../config';
 import { lien, apercu } from '../lib/url';
+import { donnees } from '../lib/donnees';
 import { objet, visuels } from '../lib/dessins.js';
 const langue = Astro.props.langue as Langue;
 const t = textes[langue], f = t.form;
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfessionalService', name: config.marque, url: Astro.site, email: config.email, description: t.description, founder: { '@type': 'Person', name: config.nom } });
+const ld = JSON.stringify(donnees(langue, Astro.site!)).replace(/</g, '\\u003c');
 ---
 <Base langue={langue} titre={t.titre}>
 <script is:inline type="application/ld+json" set:html={ld} />

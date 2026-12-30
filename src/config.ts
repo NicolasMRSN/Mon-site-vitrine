@@ -9,6 +9,8 @@ export const config = {
   telephone: '',
   tva: '', // numéro de TVA, ou « TVA non applicable, article 293 B du CGI »
   mediateur: '', // médiateur de la consommation (clients particuliers)
+  /** Profils publics (LinkedIn, GitHub…) : aident les moteurs à relier le site à la bonne personne. */
+  profils: [] as string[],
   /** Mesure d'audience Matomo. Vide : aucun cookie et aucun bandeau. */
   matomoUrl: '', // ex. « https://marsan-signature.fr/stats/ »
   matomoId: '1',

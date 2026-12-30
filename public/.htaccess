@@ -1,5 +1,7 @@
 Options -Indexes
 ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
 RewriteEngine On
 # Une seule adresse officielle : https://marsan-signature.fr (le .com, le www et le http y renvoient)
 RewriteCond %{HTTP_HOST} ^(www\.marsan-signature\.fr|(www\.)?marsan-signature\.com)$ [NC]
@@ -7,12 +9,21 @@ RewriteRule ^(.*)$ https://marsan-signature.fr/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://marsan-signature.fr/$1 [R=301,L]
+# /index.html et /en/index.html renvoient à l'adresse sans index.html (pas de contenu en double)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^ https://marsan-signature.fr/%1 [R=301,L]
+# /en renvoie à /en/
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://marsan-signature.fr/$1/ [R=301,L]
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/xml text/xml image/svg+xml application/manifest+json
+</IfModule>
 <IfModule mod_headers.c>
 Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-<FilesMatch "\.(woff2|css|js|svg|png)$">
+<FilesMatch "\.(woff2|css|js|svg|png|ico|webmanifest)$">
 Header set Cache-Control "public, max-age=86400"
 </FilesMatch>
 </IfModule>

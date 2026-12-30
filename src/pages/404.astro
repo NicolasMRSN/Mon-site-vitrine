@@ -1,5 +1,12 @@
 ---
+/* Une seule page pour les deux langues : le serveur ne sait pas laquelle le visiteur lisait. */
 import Base from '../layouts/Base.astro';
-import { lien } from '../lib/url';
+import { textes } from '../textes';
+const { fr, en } = textes;
 ---
-<Base langue="fr" titre="Page introuvable, MARSAN SIGNATURE" indexer={false}><section><div class="in texte"><h1>Cette page n’existe pas</h1><p>Elle a peut-être été déplacée. <span lang="en">This page does not exist.</span></p><p><a class="cta" href={lien('/')}>Revenir à l’accueil</a></p></div></section></Base>
+<Base langue="fr" titre="Page introuvable | MARSAN SIGNATURE" indexer={false} introuvable><section><div class="in texte">
+<h1>Cette page n’existe pas</h1>
+<p>L’adresse contient peut-être une erreur, ou la page a été déplacée.</p>
+<p><a class="cta" href={fr.accueil}>Revenir à l’accueil</a></p>
+<div lang="en"><h2>This page does not exist</h2><p>The address may contain a mistake, or the page may have moved. <a href={en.accueil}>Go to the English home page</a></p></div>
+</div></section></Base>

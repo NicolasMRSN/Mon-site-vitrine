@@ -3,7 +3,7 @@ import { lien } from './lib/url';
 /** Tous les textes du site, en français et en anglais. */
 const fr = {
   lang: 'fr', autre: 'en', accueil: lien('/'), accueilAutre: lien('/en/'), nomAutre: 'English version',
-  titre: 'MARSAN SIGNATURE, développeur indépendant',
+  titre: 'Développeur d’applications sur mesure | MARSAN SIGNATURE',
   description: 'Nicolas Marsan conçoit et développe des solutions numériques sur mesure : applications mobiles et web, logiciels métier, systèmes embarqués et sites vitrines.',
   passer: 'Aller au contenu', menu: 'Menu',
   nav: [['services', 'Services'], ['realisations', 'Réalisations'], ['methode', 'Méthode'], ['a-propos', 'À propos'], ['contact', 'Contact']],
@@ -61,7 +61,7 @@ const fr = {
 };
 const en: typeof fr = {
   lang: 'en', autre: 'fr', accueil: lien('/en/'), accueilAutre: lien('/'), nomAutre: 'Version française',
-  titre: 'MARSAN SIGNATURE, independent developer',
+  titre: 'Custom app and software developer | MARSAN SIGNATURE',
   description: 'Nicolas Marsan designs and builds custom digital solutions: mobile and web apps, business software, embedded systems and showcase websites.',
   passer: 'Skip to content', menu: 'Menu',
   nav: [['services', 'Services'], ['realisations', 'Work'], ['methode', 'Method'], ['a-propos', 'About'], ['contact', 'Contact']],

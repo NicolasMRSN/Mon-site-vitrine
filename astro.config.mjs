@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (p) => !/mentions-legales|confidentialite|legal|privacy/.test(p),
-      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
     }),
   ],
   // Aucun script ni style en ligne : la politique de sécurité du .htaccess les interdit.

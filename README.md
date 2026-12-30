@@ -23,5 +23,12 @@ Site statique Astro, en français et en anglais, prévu pour un hébergement web
 ## Aperçu sur GitHub Pages
 Chaque envoi sur `main` met à jour l'aperçu (`.github/workflows/pages.yml`). Cette version n'est pas référencée par les moteurs de recherche et son formulaire est désactivé.
 
+## Référencement
+- Titres et descriptions : `titre` et `description` dans `src/textes.ts`.
+- `src/lib/donnees.ts` : données structurées schema.org, tirées des textes et de `src/config.ts`. Ajouter les profils publics dans `profils`.
+- `robots.txt`, `llms.txt`, `site.webmanifest` et `sitemap-index.xml` sont produits à la construction, avec la bonne adresse. Google n'utilise pas `llms.txt` ; il sert à d'autres outils.
+- Les mentions légales, la confidentialité et la page 404 sont en `noindex`, donc absentes du sitemap.
+- Une fois le domaine en ligne : déclarer le site dans Google Search Console et Bing Webmaster Tools, puis y envoyer `https://marsan-signature.fr/sitemap-index.xml`.
+
 ## Mesure d'audience
 Installer Matomo dans `www/stats/`, puis renseigner `matomoUrl`. Un bandeau demande alors l'accord du visiteur avant tout chargement.
