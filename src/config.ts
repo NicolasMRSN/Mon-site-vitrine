@@ -2,7 +2,10 @@
 export const config = {
   nom: 'Nicolas Marsan',
   marque: 'MARSAN SIGNATURE',
-  email: 'contact@marsan-signature.fr',
+  email: '', // « contact@marsan-signature.fr » une fois la boîte créée. Vide : aucune adresse n'est affichée.
+  /** Clé Web3Forms (publique par nature) : envoie le formulaire par e-mail tant que le site n'est pas chez OVH.
+      L'adresse de réception n'apparaît nulle part dans le code. Vide : le formulaire passe par contact.php. */
+  cleFormulaire: '',
   statut: '', // ex. « Entrepreneur individuel (micro-entreprise) »
   siret: '',
   adresse: '', // adresse professionnelle ou de domiciliation
@@ -15,4 +18,4 @@ export const config = {
   matomoUrl: '', // ex. « https://marsan-signature.fr/stats/ »
   matomoId: '1',
 };
-export const legalIncomplet = (['statut', 'siret', 'adresse', 'telephone', 'tva', 'mediateur'] as const).filter((k) => !config[k]);
+export const legalIncomplet = (['email', 'statut', 'siret', 'adresse', 'telephone', 'tva', 'mediateur'] as const).filter((k) => !config[k]);

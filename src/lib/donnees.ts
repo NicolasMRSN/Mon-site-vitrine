@@ -17,10 +17,10 @@ export function donnees(langue: Langue, site: URL) {
       {
         // Google attend une adresse pour une entreprise locale : ce type attend donc qu'elle soit renseignée.
         '@type': config.adresse ? 'ProfessionalService' : 'Organization', ...id('entreprise'),
-        name: config.marque, url: racine, email: config.email, description: t.description,
+        name: config.marque, url: racine, ...(config.email && { email: config.email }), description: t.description,
         logo: abs(lien('/icone-512.png')), image: abs(lien('/partage.png')), founder: id('nicolas-marsan'), ...profils,
         ...(config.adresse && { address: config.adresse }), ...(config.telephone && { telephone: config.telephone }),
-        contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: config.email, availableLanguage: ['fr', 'en'] },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: `${page}#contact`, ...(config.email && { email: config.email }), availableLanguage: ['fr', 'en'] },
         hasOfferCatalog: {
           '@type': 'OfferCatalog', name: t.servicesT,
           itemListElement: t.services.map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, provider: id('entreprise') } })),

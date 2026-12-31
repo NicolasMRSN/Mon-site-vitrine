@@ -55,7 +55,7 @@ const fr = {
   contactT: 'Un besoin, une idée, un processus à améliorer ?',
   contactP: 'Présentez-moi votre projet. Nous déterminerons ensemble la réponse la plus pertinente.',
   delai: 'Je réponds sous deux jours ouvrés.',
-  form: { nom: 'Nom', email: 'E-mail', message: 'Votre projet', envoyer: 'Envoyer le message', envoi: 'Envoi en cours', donnees: 'Vos informations servent uniquement à vous répondre.', lien: 'Confidentialité', ok: 'Merci, votre message est bien parti. Je vous réponds sous deux jours ouvrés.', ko: 'Le message n’est pas parti. Réessayez, ou écrivez-moi à', vide: 'Ce champ est nécessaire.', apercu: 'Ce site est un aperçu : le formulaire sera actif lors de la mise en ligne définitive.', mail: 'Cette adresse semble incomplète, par exemple nom@domaine.fr.' },
+  form: { nom: 'Nom', email: 'E-mail', message: 'Votre projet', envoyer: 'Envoyer le message', envoi: 'Envoi en cours', donnees: 'Vos informations servent uniquement à vous répondre.', lien: 'Confidentialité', ok: 'Merci, votre message est bien parti. Je vous réponds sous deux jours ouvrés.', ko: 'Le message n’est pas parti. Réessayez dans un instant', ecrire: 'ou écrivez-moi à', vide: 'Ce champ est nécessaire.', apercu: 'Ce site est un aperçu : le formulaire sera bientôt actif.', mail: 'Cette adresse semble incomplète, par exemple nom@domaine.fr.' },
   mentions: ['Mentions légales', lien('/mentions-legales/')], confid: ['Confidentialité', lien('/confidentialite/')],
   cookies: { t: 'Puis-je mesurer votre visite ?', p: 'Avec votre accord, un cookie m’aide à comprendre quelles pages sont utiles.', oui: 'Accepter', non: 'Refuser', gerer: 'Gérer les cookies' },
 };
@@ -113,7 +113,7 @@ const en: typeof fr = {
   contactT: 'A need, an idea, a process to improve?',
   contactP: 'Tell me about your project. Together we will find the right answer.',
   delai: 'I reply within two working days.',
-  form: { nom: 'Name', email: 'Email', message: 'Your project', envoyer: 'Send message', envoi: 'Sending', donnees: 'Your details are only used to reply to you.', lien: 'Privacy', ok: 'Thank you, your message is on its way. I will reply within two working days.', ko: 'The message was not sent. Try again, or write to me at', vide: 'This field is required.', apercu: 'This is a preview: the form will work once the final site is live.', mail: 'This address looks incomplete, for example name@domain.com.' },
+  form: { nom: 'Name', email: 'Email', message: 'Your project', envoyer: 'Send message', envoi: 'Sending', donnees: 'Your details are only used to reply to you.', lien: 'Privacy', ok: 'Thank you, your message is on its way. I will reply within two working days.', ko: 'The message was not sent. Try again in a moment', ecrire: 'or write to me at', vide: 'This field is required.', apercu: 'This is a preview: the form will be active soon.', mail: 'This address looks incomplete, for example name@domain.com.' },
   mentions: ['Legal notice', lien('/en/legal/')], confid: ['Privacy', lien('/en/privacy/')],
   cookies: { t: 'May I measure your visit?', p: 'With your consent, a cookie helps me see which pages are useful.', oui: 'Accept', non: 'Decline', gerer: 'Cookie settings' },
 };

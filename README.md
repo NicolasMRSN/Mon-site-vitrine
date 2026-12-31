@@ -11,6 +11,7 @@ Site statique Astro, en français et en anglais, prévu pour un hébergement web
 - `src/config.ts` : statut, SIRET, adresse, téléphone, TVA, médiateur, Matomo. La construction signale les champs légaux encore vides.
 - `src/styles/site.css` : couleurs et mise en page.
 - `src/lib/dessins.js` : illustrations. À remplacer par de vraies captures quand elles existent.
+- `email` et `cleFormulaire`, dans `src/config.ts` : adresse affichée et clé Web3Forms du formulaire. Une fois chez OVH, renseigner `email` et vider `cleFormulaire` pour repasser par `contact.php`.
 - `public/contact.php` : formulaire (destinataire, limite de 5 envois par heure et par adresse IP).
 
 ## Mise en ligne chez OVH

@@ -48,10 +48,18 @@ if (f) {
     if (f.dataset.apercu) { etat.textContent = f.dataset.apercu; return; }
     bouton.disabled = true; bouton.textContent = f.dataset.envoi; etat.textContent = '';
     try {
-      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-      if (!r.ok || !(await r.json()).ok) throw new Error();
+      const cle = f.dataset.cle, d = new FormData(f);
+      // Relais Web3Forms : pas de contrôle côté serveur, donc le champ piège est vérifié ici.
+      if (cle && d.get('site')) { etat.textContent = f.dataset.ok; f.reset(); throw null; }
+      if (cle) {
+        ['site', 't', 'langue'].forEach((n) => d.delete(n));
+        d.set('subject', `[Contact] ${d.get('nom')}`); d.set('from_name', 'MARSAN SIGNATURE');
+      }
+      const r = await fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      const rep = await r.json();
+      if (!r.ok || !(cle ? rep.success : rep.ok)) throw new Error();
       etat.textContent = f.dataset.ok; f.reset(); f.elements.t.value = Date.now();
-    } catch { etat.textContent = `${f.dataset.ko} ${f.dataset.adresse}.`; }
+    } catch (err) { if (err) etat.textContent = f.dataset.ko; }
     bouton.disabled = false; bouton.textContent = libelle;
   });
 }

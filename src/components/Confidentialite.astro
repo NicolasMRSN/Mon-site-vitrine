@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { lien } from '../lib/url';
+import { lien, apercu } from '../lib/url';
 import { config as c } from '../config';
 const en = Astro.props.langue === 'en';
 const L = (f: string, e: string) => (en ? e : f);
@@ -9,9 +9,11 @@ const L = (f: string, e: string) => (en ? e : f);
 <section><div class="in texte"><h1>{L('Confidentialité', 'Privacy')}</h1>
 <h2>{L('Le formulaire de contact', 'The contact form')}</h2>
 <p>{L('Votre nom, votre adresse e-mail et votre message servent uniquement à répondre à votre demande, avant un éventuel contrat. Ils me parviennent par e-mail et ne sont ni vendus, ni partagés. Sans suite donnée à votre demande, je les supprime au plus tard un an après notre dernier échange.', 'Your name, email address and message are only used to answer your request, ahead of a possible contract. They reach me by email and are neither sold nor shared. If your request goes no further, I delete them at most one year after our last exchange.')}</p>
-<p>{L('Pour limiter les abus, le serveur garde pendant une heure une empreinte chiffrée de votre adresse IP.', 'To limit abuse, the server keeps a hashed fingerprint of your IP address for one hour.')}</p>
-<h2>{L('L’hébergement', 'Hosting')}</h2><p>{L('Le site et la messagerie sont hébergés par OVH SAS, qui conserve des journaux techniques de connexion.', 'The website and mailbox are hosted by OVH SAS, which keeps technical connection logs.')}</p>
+{c.cleFormulaire
+? <p>{L('L’envoi passe par le service Web3Forms (Web3Creative, Inde, serveurs aux États-Unis), qui me transmet votre message par e-mail et peut en garder une copie, avec votre adresse IP, pendant trois ans au plus.', 'Messages go through Web3Forms (Web3Creative, India, servers in the United States), which forwards them to me by email and may keep a copy, with your IP address, for up to three years.')}</p>
+: <p>{L('Pour limiter les abus, le serveur garde pendant une heure une empreinte chiffrée de votre adresse IP.', 'To limit abuse, the server keeps a hashed fingerprint of your IP address for one hour.')}</p>}
+<h2>{L('L’hébergement', 'Hosting')}</h2><p>{apercu ? L('Cette version du site est hébergée par GitHub, Inc. (États-Unis), qui conserve des journaux techniques de connexion.', 'This version of the website is hosted by GitHub, Inc. (United States), which keeps technical connection logs.') : L('Le site et la messagerie sont hébergés par OVH SAS, qui conserve des journaux techniques de connexion.', 'The website and mailbox are hosted by OVH SAS, which keeps technical connection logs.')}</p>
 <h2>{L('Les cookies', 'Cookies')}</h2>
 <p>{c.matomoUrl ? L('Avec votre accord seulement, l’outil Matomo mesure les pages consultées. Vous pouvez changer d’avis à tout moment depuis « Gérer les cookies », en bas de page.', 'Only with your consent, the Matomo tool measures which pages are viewed. You can change your mind at any time from “Cookie settings” at the bottom of the page.') : L('Ce site ne dépose aucun cookie.', 'This website sets no cookies.')}</p>
-<h2>{L('Vos droits', 'Your rights')}</h2><p>{L('Vous pouvez demander l’accès à vos données, leur correction ou leur suppression, ou vous opposer à leur usage, en écrivant à ', 'You can ask to access, correct or delete your data, or object to its use, by writing to ')}<a href={`mailto:${c.email}`}>{c.email}</a>. {L('Vous pouvez aussi saisir la CNIL, sur ', 'You can also contact the French data protection authority at ')}<a href="https://www.cnil.fr">cnil.fr</a>.</p>
+<h2>{L('Vos droits', 'Your rights')}</h2><p>{L('Vous pouvez demander l’accès à vos données, leur correction ou leur suppression, ou vous opposer à leur usage, ', 'You can ask to access, correct or delete your data, or object to its use, ')}{c.email ? L('en écrivant à ', 'by writing to ') : L('au moyen du ', 'through the ')}{c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : <a href={lien(en ? '/en/#contact' : '/#contact')}>{L('formulaire de contact', 'contact form')}</a>}. {L('Vous pouvez aussi saisir la CNIL, sur ', 'You can also contact the French data protection authority at ')}<a href="https://www.cnil.fr">cnil.fr</a>.</p>
 </div></section></Base>

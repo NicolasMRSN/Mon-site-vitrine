@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
   const corps = [
     `# ${config.marque}`,
     `> ${fr.description}`,
-    `${fr.metier} : ${config.nom}. Contact : ${config.email}. ${fr.delai}`,
+    `${fr.metier} : ${config.nom}. Contact : ${config.email || `${abs(fr.accueil)}#contact`}. ${fr.delai}`,
     `## Pages\n\n- [Accueil](${abs(fr.accueil)}): ${fr.description}\n- [English version](${abs(en.accueil)}): ${en.description}`,
     `## Services\n\n${fr.services.map(([n, d]) => `- ${n} : ${d}`).join('\n')}`,
     `## ${fr.projetsT}\n\n${fr.projets.map(([, n, g, d]) => `- ${n} (${g}) : ${d}`).join('\n')}`,

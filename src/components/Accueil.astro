@@ -6,7 +6,7 @@ import { lien, apercu } from '../lib/url';
 import { donnees } from '../lib/donnees';
 import { objet, visuels } from '../lib/dessins.js';
 const langue = Astro.props.langue as Langue;
-const t = textes[langue], f = t.form;
+const t = textes[langue], f = t.form, cle = config.cleFormulaire;
 const ld = JSON.stringify(donnees(langue, Astro.site!)).replace(/</g, '\\u003c');
 ---
 <Base langue={langue} titre={t.titre}>
@@ -31,8 +31,9 @@ const ld = JSON.stringify(donnees(langue, Astro.site!)).replace(/</g, '\\u003c')
 
 <section id="questions"><div class="in two"><h2>{t.faqT}</h2><div>{t.faq.map(([q, r]) => <details class="faq"><summary>{q}</summary><p class="m">{r}</p></details>)}</div></div></section>
 
-<section id="contact"><div class="in two"><div class="bloc"><h2>{t.contactT}</h2><p class="m">{t.contactP}</p><p>{t.delai}</p><p><a href={`mailto:${config.email}`}>{config.email}</a></p></div>
-<form class="form" action={lien('/contact.php')} data-apercu={apercu ? f.apercu : undefined} method="post" data-ok={f.ok} data-ko={f.ko} data-vide={f.vide} data-mail={f.mail} data-envoi={f.envoi} data-adresse={config.email}>
+<section id="contact"><div class="in two"><div class="bloc"><h2>{t.contactT}</h2><p class="m">{t.contactP}</p><p>{t.delai}</p>{config.email && <p><a href={`mailto:${config.email}`}>{config.email}</a></p>}</div>
+<form class="form" action={cle ? 'https://api.web3forms.com/submit' : lien('/contact.php')} data-cle={cle || undefined} data-apercu={apercu && !cle ? f.apercu : undefined} method="post" data-ok={f.ok} data-ko={config.email ? `${f.ko}, ${f.ecrire} ${config.email}.` : `${f.ko}.`} data-vide={f.vide} data-mail={f.mail} data-envoi={f.envoi}>
+{cle && <input type="hidden" name="access_key" value={cle} />}
 <label for="nom">{f.nom}</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="nom-err" /><p class="err" id="nom-err"></p>
 <label for="email">{f.email}</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-err" /><p class="err" id="email-err"></p>
 <label for="message">{f.message}</label><textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-err"></textarea><p class="err" id="message-err"></p>
