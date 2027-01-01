@@ -5,7 +5,7 @@ export const config = {
   email: '', // « contact@marsan-signature.fr » une fois la boîte créée. Vide : aucune adresse n'est affichée.
   /** Clé Web3Forms (publique par nature) : envoie le formulaire par e-mail tant que le site n'est pas chez OVH.
       L'adresse de réception n'apparaît nulle part dans le code. Vide : le formulaire passe par contact.php. */
-  cleFormulaire: '',
+  cleFormulaire: 'bd8cc69f-4d45-45e6-93b6-b820c9266b08',
   statut: '', // ex. « Entrepreneur individuel (micro-entreprise) »
   siret: '',
   adresse: '', // adresse professionnelle ou de domiciliation
